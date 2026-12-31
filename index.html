@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHANTOM — BEYOND THE FEAR</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#07090f;--bone:#d9d4c7;--moon:#7f93b5;--lamp:#c99a5b}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:var(--night);color:var(--bone);font:19px 'Cormorant Garamond',Georgia,serif}
+canvas{display:block}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 8vw;background:linear-gradient(90deg,#07090ff5 30%,#07090f66)}
+#menu[hidden]{display:none}
+h1{font-size:clamp(40px,8vw,88px);margin:0;letter-spacing:.12em;line-height:1}
+h2{margin:0 0 18px;color:var(--moon);font-weight:500}
+label{display:flex;justify-content:space-between;max-width:320px;gap:12px}
+button,select{font:inherit;color:var(--bone);background:#10141f;border:1px solid var(--moon);padding:6px 16px}
+button{width:220px;cursor:pointer}button:hover,button:focus-visible{border-color:var(--lamp);color:var(--lamp)}
+#dot{position:fixed;top:50%;left:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--bone)}
+#prompt{position:fixed;top:56%;width:100%;text-align:center}
+small{color:var(--moon)}
+</style></head><body>
+<div id="dot"></div><div id="prompt"></div>
+<div id="menu">
+<h1>PHANTOM</h1><h2>Beyond the fear</h2>
+<button id="play" disabled>Loading…</button>
+<label>Graphics <select id="quality"><option>Low</option><option>Medium</option><option>High</option><option>Ultra</option></select></label>
+<label>Mouse sensitivity <input id="sens" type="range" min="0.5" max="4" step="0.1"></label>
+<label>Volume <input id="volume" type="range" min="0" max="1" step="0.05"></label>
+<label>Invert Y <input id="invert" type="checkbox"></label>
+<label>Head bob <input id="bob" type="checkbox"></label>
+<small>WASD move, Shift sprint, C crouch, E use, F flashlight, Esc pause</small>
+<small>MADE BY SIDDHARTH SADHWANI</small>
+</div>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","rapier":"/vendor/rapier/rapier.es.js"}}</script>
+<script type="module" src="/src/core/main.js"></script>
+</body></html>
