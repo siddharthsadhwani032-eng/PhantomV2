@@ -1,0 +1,10 @@
+import express from 'express';
+import { fileURLToPath } from 'url';
+const root = fileURLToPath(new URL('..', import.meta.url));
+const app = express();
+app.use('/src', express.static(root + 'src'));
+app.use('/vendor/three', express.static(root + 'node_modules/three/build'));
+app.use('/vendor/rapier', express.static(root + 'node_modules/@dimforge/rapier3d-compat'));
+app.get('/', (req, res) => res.sendFile(root + 'index.html'));
+const port = process.env.PORT || 3000;
+app.listen(port, () => console.log(`PHANTOM running at http://localhost:${port}`));
